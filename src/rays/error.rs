@@ -1,7 +1,5 @@
 use std::{error::Error, fmt};
 
-use crate::rays::conversions::ConversionError;
-
 #[derive(Debug, PartialEq)]
 pub enum GeometryError {
     TooFarApartToMerge,

@@ -38,9 +38,9 @@ mod tests {
         exp_c: f64,
     ) {
         let v1 = LineVector::from_points(&Point::new(ax, ay), &Point::new(bx, by));
-        assert_eq!(v1.m_x, mx);
-        assert_eq!(v1.m_y, my);
-        assert_eq!(v1.c, c);
+        assert_eq!(v1.m_x, exp_mx);
+        assert_eq!(v1.m_y, exp_my);
+        assert_eq!(v1.c, exp_c);
     }
 
     #[test]
