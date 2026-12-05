@@ -47,7 +47,7 @@ pub struct IsovistError {
 }
 
 impl IsovistError {
-    fn new(msg: &str) -> IsovistError {
+    pub fn new(msg: &str) -> IsovistError {
         IsovistError {
             msg: msg.to_string(),
         }

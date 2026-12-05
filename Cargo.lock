@@ -436,6 +436,7 @@ dependencies = [
  "clap",
  "common_macros",
  "dxf",
+ "num",
  "ordered-float",
 ]
 
