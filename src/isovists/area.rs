@@ -20,7 +20,7 @@ pub fn calculate_area(vertices: &Vec<&Point>) -> Result<f64, IsovistError> {
         area += *vert.x * *p_vert.y - *vert.y * *p_vert.x;
     } else {
         return Err(IsovistError::new(
-            "Unexpeted error - no previous vertex after loop",
+            "Unexpected error - no previous vertex after loop",
         ));
     }
 
@@ -39,7 +39,7 @@ mod tests {
 
     #[test]
     fn simple_area() {
-        let vertices = vec![
+        let vertices = [
             Point::new(0.0, 0.0),
             Point::new(0.0, 1.0),
             Point::new(1.0, 1.0),
@@ -51,7 +51,7 @@ mod tests {
 
     #[test]
     fn area_around_origin() {
-        let vertices = vec![
+        let vertices = [
             Point::new(1.0, 1.0),
             Point::new(1.0, -1.0),
             Point::new(-1.0, -1.0),
@@ -63,7 +63,7 @@ mod tests {
 
     #[test]
     fn triangle() {
-        let vertices = vec![
+        let vertices = [
             Point::new(0.75, 1.0),
             Point::new(1.0, 0.0),
             Point::new(0.0, 0.0),
@@ -74,7 +74,7 @@ mod tests {
 
     #[test]
     fn complex_structure() {
-        let vertices = vec![
+        let vertices = [
             Point::new(0.0, 0.0),
             Point::new(-0.5, 1.0),
             Point::new(1.0, 1.0),
@@ -95,11 +95,11 @@ mod tests {
             "Not enough vertices to form a polygon"
         );
 
-        let vertices_2 = vec![Point::new(1.0, 1.0), Point::new(1.0, 2.0)];
+        let vertices_2 = [Point::new(1.0, 1.0), Point::new(1.0, 2.0)];
         let result2 = calculate_area(&vertices_2.iter().collect()).expect_err("Error not reported");
         assert_eq!(result2.msg, "Not enough vertices to form a polygon");
 
-        let vertices_line = vec![
+        let vertices_line = [
             Point::new(1.0, 1.0),
             Point::new(1.0, 2.0),
             Point::new(1.0, 1.5),

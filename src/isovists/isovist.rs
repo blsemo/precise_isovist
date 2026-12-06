@@ -1,3 +1,4 @@
+use crate::isovists::area::calculate_area;
 use crate::rays::{
     sections::{
         Intersection, closest_intersections_to_all_vertices, collate_intersections, maximise_lines,
@@ -87,8 +88,12 @@ pub fn find_isovist(plan: &Vec<Line>, point: &Point) -> Result<Vec<Border>, Isov
     Ok(result)
 }
 
-#[cfg(test)]
+pub fn isovist_area(isovist: &[Border]) -> Result<f64, IsovistError> {
+    let points = isovist.iter().map(|b| &b.line.a).collect();
+    calculate_area(&points)
+}
 
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -110,9 +115,13 @@ mod tests {
         let result = find_isovist(&plan, &point);
         let unwrapped = result.unwrap();
         for b in &unwrapped {
-            print!("{}\n", b);
+            println!("{}", b);
         }
         assert_eq!(unwrapped.len(), 4);
+        assert_eq!(
+            isovist_area(&unwrapped).expect("Area calculation failed"),
+            1.0
+        );
     }
 
     #[test]
