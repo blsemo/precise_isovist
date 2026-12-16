@@ -9,3 +9,5 @@ common_macros = "0.1.1"
 dxf = "0.6.1"
 ordered-float = "5.1.0"
 num = "0.4.3"
+serde = { version = "1.0.230", features = ["derive"] }
+csv = "1.4.0"
